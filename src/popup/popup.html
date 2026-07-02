@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOEFL Mistake Bank</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <div class="brand-mark">TM</div>
+        <div>
+          <h1>TOEFL Mistake Bank</h1>
+          <p>本地长期题目库</p>
+        </div>
+      </div>
+
+      <div class="mode-list" aria-label="收集模式">
+        <button class="mode-button primary" data-mode="mistake" type="button">
+          <span>仅收错题</span>
+          <small>默认 · 跳过正确题</small>
+        </button>
+        <button class="mode-button" data-mode="manual" type="button">
+          <span>手动选择</span>
+          <small>在页面中勾选题目</small>
+        </button>
+        <button class="mode-button" data-mode="collect_all" type="button">
+          <span>收集全部</span>
+          <small>保存全部支持的题目</small>
+        </button>
+      </div>
+
+      <button id="dashboard" class="dashboard-button" type="button">打开 Dashboard</button>
+      <p id="status" role="status">当前支持：阅读全题型、写作造句填空</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

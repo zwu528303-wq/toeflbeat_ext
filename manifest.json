@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "TOEFL Mistake Bank",
+  "description": "在 tf.51beat.cn 结果页收集错题与手动收藏题，长期保存在本地。",
+  "version": "0.2.0",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://tf.51beat.cn/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TOEFL Mistake Bank",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tf.51beat.cn/results/reading/*",
+        "https://tf.51beat.cn/results/writing/*"
+      ],
+      "js": [
+        "src/content/core.js",
+        "src/content/adapters/result-json-shared.js",
+        "src/content/adapters/short-answer-sentence.js",
+        "src/content/adapters/reading-complete-word-blank.js",
+        "src/content/adapters/reading-daily-life.js",
+        "src/content/adapters/reading-academic-passage.js",
+        "src/content/collection-policy.js",
+        "src/content/selection-ui.js",
+        "src/content/launcher-state.js",
+        "src/content/collector.js"
+      ],
+      "css": ["src/content/collector.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [],
+  "options_page": "src/dashboard/dashboard.html"
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard · TOEFL Mistake Bank</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">TM</div>
+        <div>
+          <h1>TOEFL Mistake Bank</h1>
+          <p>你的本地托福题目库</p>
+        </div>
+      </div>
+      <div class="export-actions">
+        <button id="export-json" type="button">导出 JSON</button>
+        <button id="export-csv" type="button">导出 CSV</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="status-panel" class="status-panel" role="status">正在读取本地题库…</section>
+
+      <section id="dashboard-content" hidden>
+        <div id="metrics" class="metrics" aria-label="题库统计"></div>
+
+        <div class="charts-grid">
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>按题型统计</h2>
+                <p>全部已收录题目</p>
+              </div>
+            </div>
+            <div id="type-chart" class="bar-chart"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>错误标签统计</h2>
+                <p>涉及题目数与出现次数</p>
+              </div>
+            </div>
+            <div id="tag-chart" class="bar-chart"></div>
+          </section>
+        </div>
+
+        <section class="library-section">
+          <div class="library-heading">
+            <div>
+              <h2>题目详情</h2>
+              <p id="result-count"></p>
+            </div>
+            <button id="clear-filters" class="text-button" type="button">清除筛选</button>
+          </div>
+
+          <div class="filters">
+            <label class="search-field">
+              <span>搜索</span>
+              <input id="filter-search" type="search" placeholder="题干、答案…" />
+            </label>
+            <label>
+              <span>科目</span>
+              <select id="filter-subject"><option value="">全部科目</option></select>
+            </label>
+            <label>
+              <span>题型</span>
+              <select id="filter-type"><option value="">全部题型</option></select>
+            </label>
+            <label>
+              <span>错误标签</span>
+              <select id="filter-tag"><option value="">全部标签</option></select>
+            </label>
+            <label>
+              <span>作答状态</span>
+              <select id="filter-correctness">
+                <option value="">全部状态</option>
+                <option value="incorrect">有错误记录</option>
+                <option value="correct">有正确记录</option>
+              </select>
+            </label>
+            <label>
+              <span>收集方式</span>
+              <select id="filter-reason">
+                <option value="">全部方式</option>
+                <option value="mistake">仅错题</option>
+                <option value="manual">手动选择</option>
+                <option value="collect_all">收集全部</option>
+              </select>
+            </label>
+            <label>
+              <span>开始日期</span>
+              <input id="filter-date-from" type="date" />
+            </label>
+            <label>
+              <span>结束日期</span>
+              <input id="filter-date-to" type="date" />
+            </label>
+          </div>
+
+          <div id="question-list" class="question-list"></div>
+          <nav id="pagination" class="pagination" aria-label="题目分页"></nav>
+        </section>
+      </section>
+    </main>
+
+    <script src="dashboard-core.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

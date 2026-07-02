@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #193d40;
+  background: #f5f8f7;
+}
+
+body {
+  width: 326px;
+  margin: 0;
+}
+
+main {
+  padding: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #193d40;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+h1 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+
+p {
+  margin: 0;
+  color: #6a7f80;
+  font-size: 12px;
+}
+
+button {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mode-list {
+  overflow: hidden;
+  border: 1px solid #d7e2e1;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.mode-button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid #e7eeee;
+  padding: 11px 12px;
+  background: #fff;
+  color: #193d40;
+  text-align: left;
+}
+
+.mode-button:last-child {
+  border-bottom: 0;
+}
+
+.mode-button:hover {
+  background: #edf5f4;
+}
+
+.mode-button.primary span::after {
+  content: "默认";
+  margin-left: 7px;
+  border-radius: 999px;
+  padding: 2px 5px;
+  background: #dceeed;
+  color: #2d676b;
+  font-size: 9px;
+}
+
+.mode-button span {
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.mode-button small {
+  color: #758889;
+  font-size: 10px;
+}
+
+.dashboard-button {
+  margin-top: 10px;
+  border: 1px solid #cbd9d8;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: transparent;
+  color: #193d40;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+#status {
+  min-height: 34px;
+  margin-top: 11px;
+  line-height: 1.45;
+}
+
+#status[data-tone="error"] {
+  color: #a13b32;
+}
+
+#status[data-tone="success"] {
+  color: #1c764b;
+}
